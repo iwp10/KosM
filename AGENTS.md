@@ -119,3 +119,12 @@ flutter run            # uji di HP/emulator
 - Satu jalur untuk aksi yang dipakai UI dan test (mis. `deleteProperty`); test tidak boleh memanipulasi state langsung.
 - Tugas yang butuh uji manual di HP ditandai `[~]`; hanya pemilik proyek yang mengubahnya jadi `[x]`.
 - Jika prompt tampak seperti prompt desain Stitch (mis. diawali "Pertahankan layout" atau "Gunakan gaya yang sama persis dengan layar sebelumnya"), jangan mengubah file apa pun; beri tahu bahwa itu prompt Stitch dan tunggu instruksi.
+
+## 12. Skill dan Plugin Eksternal
+- Skill/plugin eksternal (superpowers, agy-fast, ui-ux-pro-max) adalah alat bantu. Jika bertentangan dengan AGENTS.md, ARCHITECTURE.md, DESIGN.md, atau prompt pemilik proyek, aturan proyek yang menang.
+- Tetap berlaku: rencana singkat dulu dan tunggu persetujuan; satu tugas per sesi; dilarang commit, push, membuat branch, atau git worktree tanpa diminta; dilarang git reset --hard, git clean, dan push --force.
+- Dokumen rencana/desain buatan skill (spec, plan, brainstorming; mis. di docs/plans/ atau docs/superpowers/) tidak boleh dibuat di folder repo kecuali diminta; tampilkan di chat.
+- ui-ux-pro-max: DESIGN.md adalah sumber kebenaran visual (warna utama #005C55, font Plus Jakarta Sans). Pakai skill hanya untuk meninjau (kontras, area sentuh, teks overflow, state layar), bukan membuat palet/font baru.
+  Jangan menjalankan search.py dengan --persist atau --preview di dalam repo; tidak boleh ada folder design-system/ di repo.
+- agy-fast: boleh untuk pencarian, edit, dan cek batch; hanya sentuh file yang relevan dengan tugas.
+- Agent tidak boleh menginstal software atau package baru tanpa izin.
