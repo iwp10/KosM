@@ -1,0 +1,34 @@
+[33mf59334a[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/f1-beranda[m[33m, [m[1;31morigin/dev[m[33m, [m[1;32mdev[m[33m)[m Merge pull request #9 from iwp10/docs/skill-rules-status
+[33m94978a5[m[33m ([m[1;31morigin/docs/skill-rules-status[m[33m, [m[1;32mdocs/skill-rules-status[m[33m)[m docs: aturan skill eksternal dan abaikan folder skill lokal
+[33me111088[m docs: sinkronkan status TASKS Fase 1
+[33m2695f2d[m Merge pull request #8 from iwp10/fix/test-foto-ktp
+[33m96abd2e[m test(tenant): perbaiki test foto KTP yang menggantung dan tambah timeout CI
+[33meab2807[m Merge pull request #7 from iwp10/feat/f1-foto-ktp
+[33m93269d6[m feat(tenant): foto KTP opsional
+[33m706403d[m chore: abaikan log crash JVM
+[33m61ba812[m Merge pull request #6 from iwp10/feat/f1-penyewa
+[33m93bc748[m feat(tenant): form, detail, dan hapus penyewa
+[33m5b95d6c[m feat(tenant): daftar, cari, dan filter penyewa
+[33m405b1e1[m Merge pull request #5 from iwp10/feat/f1-penyewa
+[33m29b7149[m feat(tenant): data penyewa, status turunan, migrasi v2
+[33m386cff0[m feat(tenant): data penyewa, status turunan, migrasi v2
+[33m545a26f[m Merge pull request #4 from iwp10/docs/agents-rules
+[33m8fce580[m[33m ([m[1;32mdocs/agents-rules[m[33m)[m docs: aturan test dan state dari F9
+[33mc0b5fe2[m Merge pull request #3 from iwp10/feat/f9-kelola-kos
+[33m7c68aa3[m docs: F9 terbukti di HP
+[33mac3e62f[m fix(property): kos aktif tidak menimpa pilihan semua kos
+[33m706008f[m wip(property): F9 belum lulus test
+[33maa9c7bf[m Merge pull request #2 from iwp10/docs/ktp-foto
+[33md4778e8[m[33m ([m[1;32mdocs/ktp-foto[m[33m)[m docs: catat keputusan foto KTP
+[33mf8bf14b[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Merge pull request #1 from iwp10/feat/t0-fondasi
+[33m4330101[m chore: tambah CI GitHub Actions
+[33m9543a12[m docs: audit TASKS Fase 0
+[33ma026217[m feat(core): router, database drift, dan utilitas
+[33m9f6cefd[m chore: struktur folder lengkap dan package inti
+[33mc4d94a7[m docs: aturan penutup sesi agent dan legenda TASKS
+[33m78b0a90[m feat(core): tema dan komponen bersama, audit TASKS.md
+[33m307dbbd[m feat(core): struktur folder, package, tema, dan komponen bersama
+[33mce2d994[m nambahin font
+[33m0ec3f40[m docs(design): tambah screenshot desain
+[33mfd9cb8a[m docs: font dibundel lokal untuk mode offline
+[33maceae4b[m docs: tambah PRD, arsitektur, desain, dan aturan agent

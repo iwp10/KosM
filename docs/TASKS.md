@@ -27,14 +27,14 @@
 - [x] F1.4 Tambah/ubah/hapus penyewa + detail penyewa
 - [x] F1.4a Kolom id_photo_path di tabel tenants (schemaVersion 2 + migrasi + test)
 - [x] F1.4b Ambil/pilih foto, kompres, simpan, hapus
-- [ ] F1.2 Ringkasan kos sekilas di Beranda (butuh kamar/tagihan; boleh sementara 0)
+- [~] F1.2 Ringkasan kos sekilas di Beranda (butuh kamar/tagihan; boleh sementara 0)
 
 ## Fase 2 — Kamar, Masuk/Keluar, Tagihan & Pembayaran
 **Data Kamar & Kos**
-- [ ] F2.1 Daftar kamar (kapasitas, sisa slot, tarif acuan)
+- [x] F2.1 Daftar kamar (kapasitas, sisa slot, tarif acuan)
 - [ ] F2.4 Tambah/ubah/hapus kamar (kapasitas; tolak hapus jika masih berpenghuni)
-- [ ] F2.2 Status kamar turunan: kosong / terisi sebagian / penuh / perbaikan + test
-- [ ] F2.3 Lihat kamar tersedia (kosong + masih ada slot)
+- [x] F2.2 Status kamar turunan: kosong / terisi sebagian / penuh / perbaikan + test
+- [x] F2.3 Lihat kamar tersedia (kosong + masih ada slot)
 
 **Catat Masuk & Keluar**
 - [ ] F3.1 Catat penyewa masuk (slot tersedia, jenis tarif harian/mingguan/bulanan, harga per satuan, lama sewa)
@@ -347,3 +347,84 @@
     6. Pembatalan / Pop Form: Pilih foto sementara di form lalu tekan tombol kembali tanpa menyimpan; pastikan file sementara dibersihkan dan tidak bocor sebagai file yatim.
     7. Mode Pesawat (Offline): Pastikan alur kamera/galeri dan penyimpanan lokal berfungsi penuh tanpa koneksi internet.
   - Sisa Pekerjaan: F1.2 (Ringkasan kos sekilas di Beranda) sebelum memasuki Fase 2.
+
+- 2026-12-28: F1.2 (Ringkasan kos sekilas di Beranda — versi sementara) [~].
+  - Deskripsi Tugas:
+    - Menambahkan komponen bersama `SummaryTile` (`lib/core/widgets/summary_tile.dart`) sesuai `docs/DESIGN.md` §7 dan mengekspornya di `lib/core/widgets/widgets.dart`.
+    - Menambahkan string Bahasa Indonesia Beranda di `lib/core/strings/app_strings.dart`.
+    - Implementasi fitur `lib/features/home/` (domain `HomeSummary` & `HomeRepository`, data `HomeDao` dengan filter kos aktif / `'all'`, soft-delete guard 6 tabel, dan stream reaktif `watchSummaryChanges`, `HomeRepositoryImpl` memakai ulang `TenantRepositoryImpl.toJakartaDate` tanpa duplikasi aturan F1.4a, serta `homeSummaryProvider` yang menunggu `activePropertyProvider.future`).
+    - Implementasi `HomePage` dengan 4 kondisi layar (loading skeleton statis scroll-safe, kosong dengan CTA Tambah Penyewa, error dengan Coba Lagi, data), grid ringkasan 2×2 (Penyewa Aktif, Kamar Tersedia/Kosong, Belum Bayar, Menunggak), kartu Aksi Cepat (Tambah Penyewa -> `/tenants/new`, Catat Bayar -> `/payments` + snackbar Segera hadir, Catat Masuk -> `/rooms` + snackbar Segera hadir), kartu Pengingat (placeholder Fase 3), dan kartu Info Offline (tanpa sapaan).
+    - Mengganti `PlaceholderPage` rute `/home` di `lib/core/router/app_router.dart` dengan `HomePage`.
+    - Memperbarui assertion rute `/home` pada `test/widget_test.dart` dan `test/core/router_test.dart`, serta menambahkan `test/features/home/home_repository_test.dart` dan `test/features/home/home_page_test.dart`.
+  - File yang berubah:
+    - `lib/core/widgets/summary_tile.dart`
+    - `lib/core/widgets/widgets.dart`
+    - `lib/core/strings/app_strings.dart`
+    - `lib/core/router/app_router.dart`
+    - `lib/features/home/domain/home_summary.dart`
+    - `lib/features/home/domain/home_repository.dart`
+    - `lib/features/home/data/home_dao.dart`
+    - `lib/features/home/data/home_repository_impl.dart`
+    - `lib/features/home/presentation/providers/home_providers.dart`
+    - `lib/features/home/presentation/pages/home_page.dart`
+    - `test/widget_test.dart`
+    - `test/core/router_test.dart`
+    - `test/features/home/home_repository_test.dart`
+    - `test/features/home/home_page_test.dart`
+    - `docs/TASKS.md`
+  - Hasil Uji Otomatis:
+    - `dart format --output=none --set-exit-if-changed .`: Bersih.
+    - `flutter analyze`: 0 issues.
+    - `flutter test`: 146/146 tests passed (seluruh test suite proyek lulus).
+  - Langkah Uji Manual di HP (sebelum pemilik proyek mengubah [~] menjadi [x]):
+    1. Buka tab Beranda saat kos belum punya kamar/penyewa: pastikan tampil state kosong + Aksi Cepat + Pengingat + Info Offline.
+    2. Tekan Aksi Cepat "Tambah Penyewa": pastikan membuka form `/tenants/new`.
+    3. Tekan "Catat Bayar" / "Catat Masuk": pastikan pindah ke tab terkait dan menampilkan snackbar "Segera hadir".
+    4. Tambahkan data penyewa/kamar (bila tersedia) dan ganti kos di `PropertySwitcher` (Kos A, Kos B, "Semua Kos"): pastikan angka ringkasan ikut berubah.
+    5. Pastikan mode pesawat tetap membuka Beranda tanpa error jaringan dan tampilan rapi pada ukuran font sistem 130%.
+  - Sisa Pekerjaan: Masuk ke Fase 2 (mulai dari F2.1 Daftar Kamar) dan penyempurnaan F1.2b setelah modul Kamar/Hunian/Tagihan selesai.
+
+- 2026-12-28: F2.1 (Daftar Kamar — kapasitas, sisa slot, tarif acuan) [x].
+  - Deskripsi Tugas:
+    - Domain `lib/features/room/domain/`: enum `RoomStatus` (`vacant`, `partial`, `full`, `maintenance`), entity `Room`, `RoomWithStatus`, fungsi murni `deriveRoomStatus` & `deriveRemainingSlots`, dan interface `RoomRepository`.
+    - Data `lib/features/room/data/`: `RoomDao` (join `rooms` + `properties` dengan guard soft-delete, urut `p.name ASC, r.number ASC, r.id ASC`, batch `GROUP BY room_id` untuk `activeOccupancyCount` bebas N+1, `watchRoomChanges` lintas `{properties, rooms, occupancies, tenants}`) dan `RoomRepositoryImpl`.
+    - Providers `lib/features/room/presentation/providers/room_providers.dart`: `roomDaoProvider`, `roomRepositoryProvider`, `roomListProvider` (menunggu `activePropertyProvider.future`).
+    - UI `lib/features/room/presentation/`: `RoomCard` (non-interaktif, tampil nama kos hanya pada mode "Semua Kos", `StatusChip.fromType`, `SlotIndicator`, "Sisa X slot" hanya untuk `vacant`/`partial`, tarif acuan `formatRupiah()` + `RateTypeChip(rateType: ...)` atau "Tarif belum diatur", fasilitas maks 2 baris ellipsis) dan `RoomListPage` (AppBar `PropertyAwareAppBarTitle`, 4 kondisi layar, `RefreshIndicator`, tanpa FAB tambah sampai F2.4).
+    - Router `lib/core/router/app_router.dart`: mengganti `PlaceholderPage` rute `/rooms` dengan `RoomListPage`.
+    - Strings `lib/core/strings/app_strings.dart`: menambahkan konstanta teks layar Kamar.
+    - Testing (TDD): `test/features/room/room_repository_test.dart` (10 test) dan `test/features/room/room_list_page_test.dart` (4 test), serta memperbarui assertion tab Kamar di `test/core/router_test.dart`.
+  - Hasil Uji Otomatis:
+    - `dart format .`: Bersih (109 file).
+    - `flutter analyze`: 0 issues.
+    - `flutter test`: 160/160 tests passed (146 test lama + 14 test baru F2.1).
+  - Langkah Uji Manual (opsional di HP): Buka tab Kamar (state kosong tanpa tombol tambah), cek perpindahan `PropertySwitcher`, dan cek `textScale` 130%.
+  - Sisa Pekerjaan: Lanjut ke F2.2 / F2.3 / F2.4 sesuai prioritas Fase 2.
+
+- 2026-12-28: F2.2 (Test mendalam & aturan status kamar) [x].
+  - Deskripsi Tugas:
+    - Unit test murni `test/features/room/room_status_test.dart`: truth table lengkap 4 status (`capacity = 1, 2, 5`), edge `activeOccupancyCount > capacity` (`full`, `remainingSlots = 0`), edge `capacity <= 0` (`full`, `remainingSlots = 0`), override `isUnderMaintenance = true`, dan jaminan `deriveRemainingSlots` tidak pernah negatif.
+    - DAO test terpisah `test/features/room/room_dao_test.dart`: guard soft-delete terisolasi (`properties`, `rooms`, `occupancies`, `tenants`), urutan stabil lintas dua kos bernomor sama, batch `GROUP BY` (count = 0 dan count > 1), serta trigger re-emit `watchAll` saat `properties.name` berubah, `tenants.deletedAt` di-set, dan `occupancies.status` berubah `active` → `ended`.
+    - Perbaikan `lib/features/room/domain/room.dart`: menambahkan guard `if (capacity <= 0) return RoomStatus.full;` di `deriveRoomStatus` (ditemukan lewat siklus TDD RED pada `room_status_test.dart` dan `room_repository_test.dart`).
+    - Perbaikan layout `lib/core/widgets/slot_indicator.dart`: membungkus titik kapasitas dalam `Flexible` + `Wrap` (`spacing: AppSpacing.xs`, `runSpacing: AppSpacing.xs`) agar `capacity > 8` aman tanpa overflow, tanpa mengubah palet, radius, ukuran titik, maupun teks.
+    - Penambahan test edge di `test/features/room/room_repository_test.dart` (`activeOccupancyCount > capacity` dan `capacity == 0`) serta 2 widget test `SlotIndicator` (`capacity: 12` di 360 dp & `textScale = 1.3`) di `test/features/room/room_list_page_test.dart`.
+    - Catatan F2.1: smoke test manual di HP pada F2.1 di-skip sementara dan akan diverifikasi bersamaan setelah F2.3/F2.4 selesai.
+  - Hasil Uji Otomatis:
+    - `dart format .`: Bersih (111 file).
+    - `flutter analyze`: 0 issues.
+    - `flutter test`: 180/180 tests passed (160 test sebelumnya + 20 test baru F2.2).
+  - Sisa Pekerjaan: Lanjut ke F2.3 (Lihat kamar tersedia) atau F2.4 (Tambah/ubah/hapus kamar).
+
+- 2026-12-28: F2.3 (Filter "Lihat Kamar Tersedia") [x].
+  - Deskripsi Tugas:
+    - Menambahkan `availableRoomsProvider` di `lib/features/room/presentation/providers/room_providers.dart` (derived `Provider<List<RoomWithStatus>>` dari `roomListProvider`, menyaring hanya `vacant` atau `partial` dengan urutan asli tetap terjaga).
+    - Mengubah `RoomListPage` menjadi `ConsumerStatefulWidget` dengan state lokal `RoomFilter _filter = RoomFilter.all` (`enum RoomFilter { all, available }`).
+    - Menambahkan `SegmentedButton<RoomFilter>` default Material 3 di atas `ListView.separated` (dua segmen murni: "Semua" / "Tersedia", tanpa badge counter).
+    - Menambahkan state kosong khusus filter "Tersedia" ("Tidak Ada Kamar Tersedia" + subjudul + ikon) di dalam `LayoutBuilder` + `SingleChildScrollView(AlwaysScrollableScrollPhysics)` agar `RefreshIndicator` tetap aktif pada kedua filter.
+    - Menambahkan string UI `roomFilterAll`, `roomFilterAvailable`, `roomEmptyAvailableTitle`, dan `roomEmptyAvailableSubtitle` di `lib/core/strings/app_strings.dart`.
+    - Test (TDD): `test/features/room/room_filter_test.dart` (3 unit test) dan 4 widget test baru di `test/features/room/room_list_page_test.dart` (toggle filter, state kosong "Tersedia", `RefreshIndicator` di kedua filter, `SegmentedButton` `textScale = 1.3` di lebar 360 dp).
+    - Catatan: smoke test manual di HP masih ditunda ke F2.4.
+  - Hasil Uji Otomatis:
+    - `dart format .`: Bersih (112 file).
+    - `flutter analyze`: 0 issues.
+    - `flutter test`: 187/187 tests passed (180 test sebelumnya + 7 test baru F2.3).
+  - Sisa Pekerjaan: Lanjut ke F2.4 (Tambah/ubah/hapus kamar).

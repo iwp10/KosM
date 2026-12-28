@@ -33,25 +33,29 @@ class SlotIndicator extends StatelessWidget {
       activeDotColor = theme.colorScheme.primary;
     }
 
+    final dotCount = capacity > 0 ? capacity : 0;
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        // Dots
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: List.generate(capacity, (index) {
-            final isFilled = index < occupied;
-            return Container(
-              margin: const EdgeInsets.only(right: AppSpacing.xs),
-              width: 7,
-              height: 7,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: isFilled ? activeDotColor : kosM.outline,
-              ),
-            );
-          }),
+        // Dots (wrapped to avoid overflow when capacity > 8)
+        Flexible(
+          child: Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            children: List.generate(dotCount, (index) {
+              final isFilled = index < occupied;
+              return Container(
+                width: 7,
+                height: 7,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isFilled ? activeDotColor : kosM.outline,
+                ),
+              );
+            }),
+          ),
         ),
         const SizedBox(width: AppSpacing.xs),
         // Text

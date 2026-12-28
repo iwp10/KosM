@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/property/domain/property.dart';
 import '../../features/property/presentation/pages/onboarding_page.dart';
 import '../../features/property/presentation/pages/property_form_page.dart';
 import '../../features/property/presentation/pages/property_list_page.dart';
 import '../../features/property/presentation/providers/property_providers.dart';
+import '../../features/room/presentation/pages/room_form_page.dart';
+import '../../features/room/presentation/pages/room_list_page.dart';
 import '../../features/settings/presentation/pages/more_page.dart';
 import '../../features/tenant/presentation/pages/tenant_detail_page.dart';
 import '../../features/tenant/presentation/pages/tenant_form_page.dart';
@@ -184,12 +187,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/home',
-                builder: (context, state) => const PlaceholderPage(
-                  title: 'Beranda',
-                  description: 'Ringkasan kos akan ditampilkan di sini.',
-                  icon: Icons.home_rounded,
-                  titleWidget: PropertyAwareAppBarTitle(),
-                ),
+                builder: (context, state) => const HomePage(),
               ),
             ],
           ),
@@ -229,11 +227,20 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/rooms',
-                builder: (context, state) => const PlaceholderPage(
-                  title: 'Data Kamar',
-                  description: 'Daftar dan ketersediaan kamar di sini.',
-                  icon: Icons.meeting_room_rounded,
-                ),
+                builder: (context, state) => const RoomListPage(),
+                routes: [
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) => const RoomFormPage(),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) =>
+                        RoomFormPage(roomId: state.pathParameters['id']),
+                  ),
+                ],
               ),
             ],
           ),
