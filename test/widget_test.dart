@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kosm/app.dart';
 import 'package:kosm/core/database/database.dart';
 import 'package:kosm/core/router/router.dart';
+import 'package:kosm/core/strings/strings.dart';
 
 import 'helpers/pump_helpers.dart';
 
@@ -48,13 +49,11 @@ void main() {
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
 
-    // Verify initial route /home renders Beranda placeholder and bottom nav
+    // Verify initial route /home renders HomePage and bottom nav
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(find.text('Beranda'), findsAtLeastNWidgets(1));
-    expect(
-      find.text('Ringkasan kos akan ditampilkan di sini.'),
-      findsOneWidget,
-    );
+    expect(find.text(AppStrings.homeQuickActions), findsOneWidget);
+    expect(find.text(AppStrings.homeOfflineTitle), findsOneWidget);
 
     await disposeApp(tester);
   });

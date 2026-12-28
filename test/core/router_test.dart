@@ -6,6 +6,8 @@ import 'package:kosm/app.dart';
 import 'package:kosm/core/database/database.dart';
 import 'package:kosm/core/router/app_router.dart';
 import 'package:kosm/core/strings/strings.dart';
+import 'package:kosm/features/room/presentation/pages/room_form_page.dart';
+import 'package:kosm/features/room/presentation/pages/room_list_page.dart';
 
 import '../helpers/pump_helpers.dart';
 
@@ -66,12 +68,10 @@ void main() {
       await tester.pumpWidget(buildApp());
       await tester.pumpAndSettle();
 
-      // Verify initial route is /home and shows Beranda placeholder
+      // Verify initial route is /home and shows HomePage
       expect(find.text('Beranda'), findsAtLeastNWidgets(1));
-      expect(
-        find.text('Ringkasan kos akan ditampilkan di sini.'),
-        findsOneWidget,
-      );
+      expect(find.text(AppStrings.homeQuickActions), findsOneWidget);
+      expect(find.text(AppStrings.homeOfflineTitle), findsOneWidget);
 
       // Verify all 5 navigation tabs exist
       expect(find.byType(NavigationBar), findsOneWidget);
@@ -89,11 +89,8 @@ void main() {
       // Switch to Kamar tab
       await tester.tap(find.text('Kamar'));
       await tester.pumpAndSettle();
-      expect(find.text('Data Kamar'), findsAtLeastNWidgets(1));
-      expect(
-        find.text('Daftar dan ketersediaan kamar di sini.'),
-        findsOneWidget,
-      );
+      expect(find.byType(RoomListPage), findsOneWidget);
+      expect(find.text(AppStrings.roomEmptyTitle), findsOneWidget);
 
       // Switch to Bayar tab
       await tester.tap(find.text('Bayar'));
@@ -168,4 +165,50 @@ void main() {
       await disposeApp(tester);
     },
   );
+
+  testWidgets('Router resolves /rooms/new and /rooms/:id to RoomFormPage', (
+    tester,
+  ) async {
+    setPhoneScreen(tester);
+    final now = DateTime.utc(2026, 12, 28);
+    await db
+        .into(db.properties)
+        .insert(
+          PropertiesCompanion.insert(
+            id: 'prop-1',
+            name: 'Kos Melati',
+            address: 'Alamat',
+            contact: '0812',
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+    await db
+        .into(db.rooms)
+        .insert(
+          RoomsCompanion.insert(
+            id: 'room-1',
+            propertyId: 'prop-1',
+            number: 'A-01',
+            referenceRateType: 'monthly',
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
+
+    await tester.pumpWidget(buildApp());
+    await tester.pumpAndSettle();
+
+    appRouter.go('/rooms/new');
+    await tester.pumpAndSettle();
+    expect(find.byType(RoomFormPage), findsOneWidget);
+    expect(find.text(AppStrings.roomFormCreateTitle), findsOneWidget);
+
+    appRouter.go('/rooms/room-1');
+    await tester.pumpAndSettle();
+    expect(find.byType(RoomFormPage), findsOneWidget);
+    expect(find.text(AppStrings.roomFormEditTitle), findsOneWidget);
+
+    await disposeApp(tester);
+  });
 }

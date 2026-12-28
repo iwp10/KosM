@@ -136,4 +136,77 @@ abstract class AppStrings {
   static const String menuPreferences = 'Preferensi';
   static const String menuPreferencesDesc =
       'Pengaturan tema, notifikasi, dan bahasa aplikasi';
+
+  // Home (Beranda)
+  static const String homeTitle = 'Beranda';
+  static const String homeSummaryActiveTenants = 'Penyewa Aktif';
+  static const String homeSummaryAvailableRooms = 'Kamar Tersedia';
+  static const String homeSummaryUnpaid = 'Belum Bayar';
+  static const String homeSummaryOverdue = 'Menunggak';
+  static const String homeUnitPeople = 'Orang';
+  static const String homeUnitRooms = 'Kamar';
+  static const String homeUnitCharges = 'Tagihan';
+  static const String homeQuickActions = 'Aksi Cepat';
+  static const String homeActionAddTenant = 'Tambah Penyewa';
+  static const String homeActionRecordPayment = 'Catat Bayar';
+  static const String homeActionCheckIn = 'Catat Masuk';
+  static const String homeRemindersTitle = 'Pengingat';
+  static const String homeRemindersEmptyTitle = 'Belum Ada Pengingat';
+  static const String homeRemindersEmptyDesc =
+      'Pengingat tagihan dan jadwal keluar akan tersedia di Fase 3.';
+  static const String homeOfflineTitle = 'Aman Digunakan Tanpa Internet';
+  static const String homeOfflineDesc =
+      'Data tersimpan di perangkat ini. Sinkronisasi ke Google Drive akan tersedia di Fase 3.';
+  static const String homeEmptyTitle = 'Belum Ada Data Kos';
+  static const String homeEmptyDesc =
+      'Mulai tambahkan penyewa atau kamar untuk melihat ringkasan kos Anda.';
+  static const String homeLoadError =
+      'Gagal memuat ringkasan kos. Silakan coba lagi.';
+  static const String homeOccupancyRatePrefix = 'Tingkat hunian';
+  static const String homeAllRoomsFilled = 'Semua kamar penuh';
+  static const String homeRoomsVacantSuffix = 'kosong';
+  static const String homeNoRoomsYet = 'Belum ada kamar';
+  static const String homeFeatureComingSoon = 'Segera hadir';
+
+  // Room (Data Kamar)
+  static const String roomsTitle = 'Data Kamar';
+  static const String roomEmptyTitle = 'Belum Ada Kamar';
+  static const String roomEmptySubtitle =
+      'Daftar kamar akan muncul di sini setelah kamar ditambahkan.';
+  static const String roomLoadError =
+      'Gagal memuat data kamar. Silakan coba lagi.';
+  static const String roomRateUnset = 'Tarif belum diatur';
+  static const String roomRemainingSlotsPrefix = 'Sisa';
+  static const String roomRemainingSlotsUnit = 'slot';
+  static const String roomFilterAll = 'Semua';
+  static const String roomFilterAvailable = 'Tersedia';
+  static const String roomEmptyAvailableTitle = 'Tidak Ada Kamar Tersedia';
+  static const String roomEmptyAvailableSubtitle =
+      'Semua kamar sedang terisi atau dalam perbaikan.';
+  static const String roomFormCreateTitle = 'Tambah Kamar';
+  static const String roomFormEditTitle = 'Ubah Kamar';
+  static const String roomFormSave = 'Simpan';
+  static const String roomFormNumberLabel = 'Nomor Kamar';
+  static const String roomFormCapacityLabel = 'Kapasitas (Penghuni)';
+  static const String roomFormRateTypeLabel = 'Jenis Tarif Acuan';
+  static const String roomFormRateAmountLabel = 'Tarif Acuan (Opsional)';
+  static const String roomFormFacilitiesLabel = 'Fasilitas (Opsional)';
+  static const String roomFormMaintenanceLabel = 'Sedang Dalam Perbaikan';
+  static const String roomFormNumberRequired = 'Nomor kamar wajib diisi';
+  static const String roomFormCapacityMin = 'Kapasitas minimal 1';
+  static const String roomFormRateInvalid = 'Tarif tidak valid';
+  static const String roomFormNumberDuplicate =
+      'Nomor kamar sudah digunakan di kos ini.';
+  static const String roomFormRoomOccupied =
+      'Kamar masih memiliki penghuni aktif. Akhiri hunian terlebih dahulu.';
+  static const String roomDeleteConfirmTitle = 'Hapus Kamar?';
+  static const String roomDeleteConfirmMessage =
+      'Kamar akan dihapus dari daftar. Riwayat hunian yang sudah selesai tetap tersimpan.';
+  static const String roomDeleteConfirmCancel = 'Batal';
+  static const String roomDeleteConfirmDelete = 'Hapus';
+  static const String roomSelectPropertyFirst =
+      'Pilih satu kos terlebih dahulu';
+  static const String roomFabAddLabel = 'Tambah Kamar';
+  static const String roomSnackSaved = 'Kamar disimpan';
+  static const String roomSnackDeleted = 'Kamar dihapus';
 }

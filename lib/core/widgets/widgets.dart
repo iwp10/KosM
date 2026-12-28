@@ -10,4 +10,5 @@ export 'rate_type_chip.dart';
 export 'secondary_button.dart';
 export 'slot_indicator.dart';
 export 'status_chip.dart';
+export 'summary_tile.dart';
 export 'sync_indicator.dart';

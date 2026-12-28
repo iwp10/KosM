@@ -86,3 +86,38 @@ class IdPhotoStorageException extends AppException {
     super.message = 'Gagal memproses penyimpanan foto. Pastikan ruang penyimpanan mencukupi.',
   ]) : super(code: 'ID_PHOTO_STORAGE_ERROR');
 }
+
+/// Exception hierarchy for room (kamar) operations (F2.4).
+sealed class RoomException extends AppException {
+  const RoomException(super.message, {super.code, super.details});
+
+  factory RoomException.validation(String message) = RoomValidationException;
+
+  factory RoomException.numberDuplicate(String number) =
+      RoomNumberDuplicateException;
+
+  factory RoomException.roomOccupied() = RoomOccupiedException;
+}
+
+class RoomValidationException extends RoomException {
+  const RoomValidationException(super.message)
+    : super(code: 'ROOM_VALIDATION_ERROR');
+}
+
+class RoomNumberDuplicateException extends RoomException {
+  final String number;
+
+  const RoomNumberDuplicateException(this.number)
+    : super(
+        'Nomor kamar "$number" sudah digunakan di kos ini.',
+        code: 'ROOM_NUMBER_DUPLICATE',
+      );
+}
+
+class RoomOccupiedException extends RoomException {
+  const RoomOccupiedException()
+    : super(
+        'Kamar masih memiliki penghuni aktif. Akhiri hunian terlebih dahulu.',
+        code: 'ROOM_OCCUPIED',
+      );
+}
