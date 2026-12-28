@@ -55,3 +55,6 @@ android/key.properties
 hs_err_pid*.log
 replay_pid*.log
 *.hprof
+
+.agents/
+design-system/
